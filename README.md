@@ -12,7 +12,7 @@
 > **"Share More. Waste Less. Bridge the Need."**  
 > **FoodBridge** is an end-to-end, real-time cross-platform ecosystem designed to eliminate hyper-local food waste by instantaneously connecting Surplus Donors (Hotels, Caterers, Households) with Verified Shelters/NGOs, Dedicated Couriers, and Central System Administrators.
 
-> **🔗 Live demo:** [https://foodbridge-live-demo-thmc5n.freebuff.site](https://foodbridge-live-demo-thmc5n.freebuff.site) &nbsp;·&nbsp; **📦 Source:** [github.com/codewithyogeshh/Update_FoodBridge](https://github.com/codewithyogeshh/Update_FoodBridge)
+> **🔗 Live demo (Vercel):** [https://foodbridge-kappa-blond.vercel.app](https://foodbridge-kappa-blond.vercel.app) &nbsp;·&nbsp; **🔁 Mirror:** [https://foodbridge-live-demo-thmc5n.freebuff.site](https://foodbridge-live-demo-thmc5n.freebuff.site) &nbsp;·&nbsp; **📦 Source:** [github.com/codewithyogeshh/Update_FoodBridge](https://github.com/codewithyogeshh/Update_FoodBridge)
 
 > ℹ️ The live link is an interactive browser demo of the same four role flows (Donor, NGO Shelter, Volunteer Courier, Super Admin), built for one-click evaluation. It runs on **simulated data** in the browser; the Flutter app in this repository is the real implementation backed by Supabase.
 
