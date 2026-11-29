@@ -13,11 +13,11 @@
 > **"Share More. Waste Less. Bridge the Need."**  
 > **FoodBridge** is an end-to-end, real-time cross-platform ecosystem designed to eliminate hyper-local food waste by instantaneously connecting Surplus Donors (Hotels, Caterers, Households) with Verified Shelters/NGOs, Dedicated Couriers, and Central System Administrators.
 
-> **🔗 Live demo (Vercel):** [https://foodbridge-hub.vercel.app](https://foodbridge-hub.vercel.app) &nbsp;·&nbsp; **🔁 Mirror:** [https://foodbridge-live-demo-thmc5n.freebuff.site](https://foodbridge-live-demo-thmc5n.freebuff.site) &nbsp;·&nbsp; **📦 Source:** [github.com/codewithyogeshh/Update_FoodBridge](https://github.com/codewithyogeshh/Update_FoodBridge)
+> **🔗 Live app — the real Flutter build of this repo, on Vercel:** [https://foodbridge-hub.vercel.app](https://foodbridge-hub.vercel.app) &nbsp;·&nbsp; **📦 Source:** [github.com/codewithyogeshh/Update_FoodBridge](https://github.com/codewithyogeshh/Update_FoodBridge)
 
-> ℹ️ The live link is an interactive browser demo of the same four role flows (Donor, NGO Shelter, Volunteer Courier, Super Admin), built for one-click evaluation. It runs on **simulated data** in the browser; the Flutter app in this repository is the real implementation backed by Supabase.
+> ℹ️ The live link is this repository's actual Flutter app compiled to the web (`flutter build web`) and deployed on Vercel on every push to `main` — the same screens, routes, providers and Supabase backend as the Android build, with the same login and role flows. Browser-only limits: camera scanning, push notifications and SMS receipts degrade gracefully.
 
-> 📁 **Demo source:** [`demo/`](demo/) &nbsp;·&nbsp; the exact `index.html`, `app.css` and `app.js` served at the live link above, with a `worker.js` + `manifest.json` deploy config. Open `demo/index.html` directly in a browser to run it — no install, no backend, simulated data only.
+> 🧪 **Simulated demo (no login, no backend):** [https://foodbridge-hub.vercel.app/demo/](https://foodbridge-hub.vercel.app/demo/) &nbsp;·&nbsp; a lightweight HTML/CSS/JS walkthrough of the four role flows on simulated data, kept for one-click evaluation. Source: [`demo/`](demo/). &nbsp;·&nbsp; **🔁 Mirror:** [https://foodbridge-live-demo-thmc5n.freebuff.site](https://foodbridge-live-demo-thmc5n.freebuff.site)
 
 > 📱 **Android APK:** [**Download the latest APK**](https://github.com/codewithyogeshh/Update_FoodBridge/releases/latest) &nbsp;·&nbsp; built by GitHub Actions from this repository and installable on any Android phone — no Play Store, no Flutter setup. Tap the downloaded file and allow "install from this source" once when Android asks. (Debug-signed build, meant for testing, not for Play Store upload.)
 
@@ -152,6 +152,13 @@ flutter test
 ```bash
 flutter run
 ```
+
+### 5. Run the Same App in a Browser
+```bash
+flutter run -d chrome     # development
+flutter build web         # production bundle in build/web
+```
+The deployed link in the badge above is exactly this build, produced on Vercel from `main`.
 
 ---
 
