@@ -4,6 +4,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![Supabase](https://img.shields.io/badge/Supabase-Realtime_WebSockets-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://foodbridge-kappa-blond.vercel.app)
 [![Tests](https://img.shields.io/badge/Tests-145%2F145_Passing-10B981?logo=checkmarx&logoColor=white)](https://github.com/codewithyogeshh/Update_FoodBridge)
 [![Code Quality](https://img.shields.io/badge/flutter_analyze-0_Issues-success)](https://github.com/codewithyogeshh/Update_FoodBridge)
 [![WCAG](https://img.shields.io/badge/Accessibility-WCAG_2.1_AA-blue)](https://www.w3.org/WAI/standards-guidelines/wcag/)
