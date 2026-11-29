@@ -65,7 +65,7 @@ class _PermissionRequestScreenState extends State<PermissionRequestScreen> {
     setState(() => _busy = true);
 
     final bool isTestMode =
-        !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+        kIsWeb || (!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST'));
     if (isTestMode) {
       for (final item in _permissions) {
         item.granted = true;
