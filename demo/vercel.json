@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "bash -c 'for p in demo/vercel_build_web.sh vercel_build_web.sh ../tool/vercel_build_web.sh; do [ -f $p ] && exec bash $p; done; echo build-script-not-found; exit 1'",
+  "installCommand": "echo \"Flutter SDK is installed by the project build script - skipping npm install\"",
+  "outputDirectory": "build/web",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
