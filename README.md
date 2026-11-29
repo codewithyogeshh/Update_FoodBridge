@@ -4,7 +4,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![Supabase](https://img.shields.io/badge/Supabase-Realtime_WebSockets-3ECF8E?logo=supabase&logoColor=white)](https://supabase.com)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://foodbridge-kappa-blond.vercel.app)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://foodbridge-hub.vercel.app)
 [![Tests](https://img.shields.io/badge/Tests-145%2F145_Passing-10B981?logo=checkmarx&logoColor=white)](https://github.com/codewithyogeshh/Update_FoodBridge)
 [![Code Quality](https://img.shields.io/badge/flutter_analyze-0_Issues-success)](https://github.com/codewithyogeshh/Update_FoodBridge)
 [![WCAG](https://img.shields.io/badge/Accessibility-WCAG_2.1_AA-blue)](https://www.w3.org/WAI/standards-guidelines/wcag/)
@@ -13,7 +13,7 @@
 > **"Share More. Waste Less. Bridge the Need."**  
 > **FoodBridge** is an end-to-end, real-time cross-platform ecosystem designed to eliminate hyper-local food waste by instantaneously connecting Surplus Donors (Hotels, Caterers, Households) with Verified Shelters/NGOs, Dedicated Couriers, and Central System Administrators.
 
-> **🔗 Live demo (Vercel):** [https://foodbridge-kappa-blond.vercel.app](https://foodbridge-kappa-blond.vercel.app) &nbsp;·&nbsp; **🔁 Mirror:** [https://foodbridge-live-demo-thmc5n.freebuff.site](https://foodbridge-live-demo-thmc5n.freebuff.site) &nbsp;·&nbsp; **📦 Source:** [github.com/codewithyogeshh/Update_FoodBridge](https://github.com/codewithyogeshh/Update_FoodBridge)
+> **🔗 Live demo (Vercel):** [https://foodbridge-hub.vercel.app](https://foodbridge-hub.vercel.app) &nbsp;·&nbsp; **🔁 Mirror:** [https://foodbridge-live-demo-thmc5n.freebuff.site](https://foodbridge-live-demo-thmc5n.freebuff.site) &nbsp;·&nbsp; **📦 Source:** [github.com/codewithyogeshh/Update_FoodBridge](https://github.com/codewithyogeshh/Update_FoodBridge)
 
 > ℹ️ The live link is an interactive browser demo of the same four role flows (Donor, NGO Shelter, Volunteer Courier, Super Admin), built for one-click evaluation. It runs on **simulated data** in the browser; the Flutter app in this repository is the real implementation backed by Supabase.
 
