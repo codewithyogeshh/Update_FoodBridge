@@ -260,8 +260,8 @@ class _VolunteerTaskTrackingScreenState extends State<VolunteerTaskTrackingScree
                   if (!matched) {
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Invalid code! Please verify code with the donor.'),
+                        SnackBar(
+                          content: Text(provider.errorMessage ?? 'Invalid code! Please verify code with the donor.'),
                           backgroundColor: AppColors.errorRed,
                         ),
                       );
@@ -474,8 +474,8 @@ class _VolunteerTaskTrackingScreenState extends State<VolunteerTaskTrackingScree
                         if (!matched) {
                           if (mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Code mismatch! Please enter the correct 4-digit code provided by NGO.'),
+                              SnackBar(
+                                content: Text(provider.errorMessage ?? 'Code mismatch! Please enter the correct 4-digit code provided by NGO.'),
                                 backgroundColor: AppColors.errorRed,
                               ),
                             );

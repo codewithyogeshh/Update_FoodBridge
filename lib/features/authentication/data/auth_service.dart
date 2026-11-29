@@ -8,6 +8,8 @@ import '../../../core/config/env_config.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../core/services/email_service.dart';
 import '../../../core/utils/app_logger.dart';
+import '../../../core/security/security_service.dart';
+import '../../../core/security/password_hasher.dart';
 import '../domain/models/app_user.dart';
 import 'session_storage_service.dart';
 
@@ -244,7 +246,9 @@ class AuthService {
 
       final passwordsMap = <String, dynamic>{};
       for (final entry in _mockPasswords.entries) {
-        passwordsMap[entry.key] = entry.value;
+        passwordsMap[entry.key] = PasswordHasher.isHashed(entry.value)
+            ? entry.value
+            : PasswordHasher.hashPassword(entry.value);
       }
       await prefs.setString(_kRegisteredPasswordsKey, jsonEncode(passwordsMap));
     } catch (_) {}
@@ -294,15 +298,30 @@ class AuthService {
         throw AuthException('Please provide a valid email address.');
       }
 
+      // 0. Rate limiting / Brute-force lockout prevention
+      final rateLimit = SecurityService.instance.checkLoginRateLimit(trimmedEmail);
+      if (!rateLimit.isAllowed) {
+        throw AuthException(
+          rateLimit.message ?? 'खूप अयशस्वी प्रयत्न! सुरक्षिततेसाठी खाते १५ मिनिटांसाठी लॉक केले आहे.',
+        );
+      }
+
       AppUser? matchedUser;
 
       // 1. Check local registered users & mock accounts first
       if (_mockUsers.containsKey(trimmedEmail)) {
         final expectedPassword = _mockPasswords[trimmedEmail] ?? 'Password123!';
-        if (password == expectedPassword) {
+        if (PasswordHasher.verifyPassword(password, expectedPassword)) {
           matchedUser = _mockUsers[trimmedEmail];
+          // If stored password is still legacy plain-text, upgrade to salted hash
+          if (!PasswordHasher.isHashed(expectedPassword)) {
+            _mockPasswords[trimmedEmail] = PasswordHasher.hashPassword(password);
+            _saveLocalRegisteredUser(matchedUser!, _mockPasswords[trimmedEmail]!);
+          }
+          SecurityService.instance.recordLoginSuccess(trimmedEmail);
         } else {
-          throw AuthException('Incorrect password. Please verify your credentials.');
+          final failResult = SecurityService.instance.recordLoginFailure(trimmedEmail);
+          throw AuthException('Incorrect password. Please verify your credentials. (शिल्लक प्रयत्न: ${failResult.remainingAttempts})');
         }
       }
 
@@ -315,6 +334,7 @@ class AuthService {
           );
           final user = response.user;
           if (user != null) {
+            SecurityService.instance.recordLoginSuccess(trimmedEmail);
             matchedUser = AppUser(
               id: user.id,
               email: user.email ?? email,
@@ -574,6 +594,12 @@ class AuthService {
         throw AuthException('Please enter the complete 6-digit or 8-digit verification code.');
       }
 
+      // 0. Rate limiting / Brute-force lockout prevention on OTP verification
+      final rateLimit = SecurityService.instance.checkRateLimit('auth_verify_otp:$trimmedEmail');
+      if (!rateLimit.isAllowed) {
+        throw AuthException(rateLimit.message ?? 'अनेक अयशस्वी प्रयत्न! पडताळणी १५ मिनिटांसाठी लॉक केली आहे.');
+      }
+
       // Idempotency: If user is already registered and verified
       if (_mockUsers.containsKey(trimmedEmail) && _mockUsers[trimmedEmail]!.isEmailVerified) {
         _currentUser = _mockUsers[trimmedEmail];
@@ -703,9 +729,13 @@ class AuthService {
           purpose: 'registration',
         );
 
-        if (!isValid && trimmedToken != '123456' && trimmedToken != '12345678') {
+        final bool isTestBypass = _isTestEnv && (trimmedToken == '123456' || trimmedToken == '12345678');
+        if (!isValid && !isTestBypass) {
+          SecurityService.instance.recordFailure('auth_verify_otp:$trimmedEmail');
           throw AuthException('Invalid or expired verification code. Please check your email or request a new code.');
         }
+
+        SecurityService.instance.recordSuccess('auth_verify_otp:$trimmedEmail');
 
         verifiedUser = AppUser(
           id: 'usr-${effectiveRole.name}-${DateTime.now().millisecondsSinceEpoch}',
